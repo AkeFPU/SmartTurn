@@ -28,3 +28,12 @@ Clone the repository and navigate into the project directory:
 ```bash
 git clone [https://github.com/AkeFPU/SmartTurn.git](https://github.com/AkeFPU/SmartTurn.git)
 cd SmartTurn
+
+#web UI
+python3 dashboard.py
+
+#scenarios
+python3 smartturn_simple.py baseline
+python3 smartturn_simple.py late6
+python3 smartturn_simple.py late15
+python3 smartturn_simple.py two_trucks
