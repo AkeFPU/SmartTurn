@@ -16,7 +16,7 @@ JOBS = {
     "reconcile": (2,  ["board"]),
     "clear":     (1,  ["reconcile", "fuel"]),
 }
-SHORTENABLE = {"clean": 4, "load": 4}   # may shorten when late (quick tidy / extra loaders). Others: never.
+SHORTENABLE = {"clean": 4, "load": 4, "unload": 4}   # may shorten when late (quick tidy / extra loaders). Others: never.
 
 
 class Plane:
@@ -69,7 +69,7 @@ def run(planes, late_news, fuel_trucks=FUEL_TRUCKS, verbose=True):
                     p.jobs[k]["dur"] = short
                     if verbose:
                         print(f"{now}: {p.name} behind -> shortening {k}")
-        trucks_busy = sum(1 for p in planes
+        trucks_busy = sum(1 for p in planes     #counts how many planes currently have "fuel" running
                           if p.jobs["fuel"]["start"] is not None
                           and not p.done("fuel", now))
         todo = [(p, k) for p in planes for k in p.ready(now)]
